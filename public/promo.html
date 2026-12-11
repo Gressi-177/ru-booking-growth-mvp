@@ -106,7 +106,7 @@
 
     <div class="grid">
       <div class="card">
-        <img class="photo" src="/assets/hotel_nhatrang.jpg" alt="Hotel Nha Trang" />
+        <img class="photo" src="./assets/hotel_nhatrang.jpg" alt="Hotel Nha Trang" />
         <div class="body">
           <div>
             <span class="meta">100 номеров • Первая линия Нячанг</span>
@@ -123,7 +123,7 @@
       </div>
 
       <div class="card">
-        <img class="photo" src="/assets/spa_camlam.jpg" alt="Spa Cam Lam" />
+        <img class="photo" src="./assets/spa_camlam.jpg" alt="Spa Cam Lam" />
         <div class="body">
           <div>
             <span class="meta">60 кабинетов • Пляж Бай Зай (Камрань)</span>
@@ -159,8 +159,8 @@
     spaParams.set('branch', 'spa');
     spaParams.set('sim', '1');
 
-    document.getElementById('btnHotel').href = '/go?' + hotelParams.toString();
-    document.getElementById('btnSpa').href = '/go?' + spaParams.toString();
+    document.getElementById('btnHotel').href = './go?' + hotelParams.toString();
+    document.getElementById('btnSpa').href = './go?' + spaParams.toString();
   </script>
 </body>
 </html>

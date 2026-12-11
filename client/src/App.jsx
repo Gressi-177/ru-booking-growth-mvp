@@ -126,12 +126,15 @@ function formatVnd(n) {
   return Number(n || 0).toLocaleString('vi-VN') + ' ₫';
 }
 
+const APP_BASE = window.location.pathname.startsWith('/telegram-leads') ? '/telegram-leads' : '';
+const apiUrl = (p) => `${APP_BASE}${p}`;
+
 export default function App() {
-  const initialMode = window.location.pathname === '/hunter' ? 'admin' : 'pitch';
+  const initialMode = window.location.pathname.endsWith('/hunter') ? 'admin' : 'pitch';
   const [mode, setMode] = useState(initialMode);
   const [pitchStep, setPitchStep] = useState(1);
   const [showGuide, setShowGuide] = useState(true);
-  const [adminTab, setAdminTab] = useState(window.location.pathname === '/hunter' ? 'hunter' : 'utm');
+  const [adminTab, setAdminTab] = useState(window.location.pathname.endsWith('/hunter') ? 'hunter' : 'utm');
 
   const [brandOpen, setBrandOpen] = useState(false);
   const [brand, setBrand] = useState(() => {
@@ -181,10 +184,10 @@ export default function App() {
 
   async function refreshAllData() {
     const [ovRes, ptRes, htRes, evRes] = await Promise.all([
-      fetch('/api/overview').then((r) => r.json()),
-      fetch('/api/pitch/data').then((r) => r.json()),
-      fetch('/api/hunter/data').then((r) => r.json()),
-      fetch('/api/automation/events').then((r) => r.json())
+      fetch(apiUrl('/api/overview')).then((r) => r.json()),
+      fetch(apiUrl('/api/pitch/data')).then((r) => r.json()),
+      fetch(apiUrl('/api/hunter/data')).then((r) => r.json()),
+      fetch(apiUrl('/api/automation/events')).then((r) => r.json())
     ]);
     setOverview(ovRes);
     setPitchData(ptRes);
@@ -202,7 +205,7 @@ export default function App() {
       customCid ||
       (branch === 'hotel' ? 'cid_demo02' : branch === 'spa' ? 'cid_demo01' : 'grp_nyachang_vip');
 
-    const res = await fetch('/api/sim/action', {
+    const res = await fetch(apiUrl('/api/sim/action'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -222,7 +225,7 @@ export default function App() {
     const activeId = simId || 'sim_' + Math.random().toString(36).slice(2, 8);
     if (!simId) setSimId(activeId);
     setBusyAction('ai_chat');
-    const res = await fetch('/api/sim/action', {
+    const res = await fetch(apiUrl('/api/sim/action'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -239,7 +242,7 @@ export default function App() {
 
   async function clickBotButton(callbackData, label) {
     if (!simId) return;
-    const res = await fetch('/api/sim/action', {
+    const res = await fetch(apiUrl('/api/sim/action'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -270,7 +273,7 @@ export default function App() {
     const idToUse = targetTgId || simId;
     if (!idToUse) return;
     setBusyAction(`nurture_${step}`);
-    const res = await fetch('/api/nurture/trigger', {
+    const res = await fetch(apiUrl('/api/nurture/trigger'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ telegramId: idToUse, step })
@@ -286,7 +289,7 @@ export default function App() {
 
   async function triggerCapacityFlashCampaign(campaignType) {
     setBusyAction(campaignType);
-    await fetch('/api/automation/capacity-campaign', {
+    await fetch(apiUrl('/api/automation/capacity-campaign'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ campaignType })
@@ -294,7 +297,7 @@ export default function App() {
     setBusyAction('');
     await refreshAllData();
     if (simId) {
-      const r = await fetch(`/api/sim/messages?telegram_id=${encodeURIComponent(simId)}`).then((x) =>
+      const r = await fetch(apiUrl(`/api/sim/messages?telegram_id=${encodeURIComponent(simId)}`)).then((x) =>
         x.json()
       );
       if (r.messages) {
@@ -308,7 +311,7 @@ export default function App() {
     const ref = selectedRef || overview?.bookings?.[0]?.ref_code;
     if (!ref) return;
     setBusyAction(`${stageKey}_${rating}`);
-    await fetch('/api/automation/post-booking', {
+    await fetch(apiUrl('/api/automation/post-booking'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ refCode: ref, stageKey, rating })
@@ -318,14 +321,14 @@ export default function App() {
   }
 
   async function updateBookingStatus(refCode, status) {
-    await fetch(`/api/bookings/${encodeURIComponent(refCode)}/status`, {
+    await fetch(apiUrl(`/api/bookings/${encodeURIComponent(refCode)}/status`), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status })
     });
     await refreshAllData();
     if (simId) {
-      const r = await fetch(`/api/sim/messages?telegram_id=${encodeURIComponent(simId)}`).then((x) =>
+      const r = await fetch(apiUrl(`/api/sim/messages?telegram_id=${encodeURIComponent(simId)}`)).then((x) =>
         x.json()
       );
       if (r.messages) {
@@ -402,7 +405,7 @@ export default function App() {
   const ownerNetMonthly = totalMonthlyGross - totalMonthlyFee;
 
   const activeStepMeta = PITCH_STEPS.find((s) => s.id === pitchStep) || PITCH_STEPS[0];
-  const generatedUtmLink = `${window.location.origin}/go?utm_source=${encodeURIComponent(utmSource)}&utm_medium=${encodeURIComponent(utmMedium)}&utm_campaign=ru_direct&utm_content=${encodeURIComponent(utmContent)}&branch=${encodeURIComponent(utmBranch)}`;
+  const generatedUtmLink = `${window.location.origin}${APP_BASE}/go?utm_source=${encodeURIComponent(utmSource)}&utm_medium=${encodeURIComponent(utmMedium)}&utm_campaign=ru_direct&utm_content=${encodeURIComponent(utmContent)}&branch=${encodeURIComponent(utmBranch)}`;
 
   return (
     <div className="min-h-screen flex flex-col bg-zinc-50/70 text-zinc-950">
@@ -555,7 +558,7 @@ export default function App() {
                   <div className="grid grid-cols-2 gap-px bg-zinc-200 border-b border-zinc-200">
                     <div className="relative h-36 bg-zinc-100">
                       <img
-                        src="/assets/hotel_nhatrang.jpg"
+                        src={apiUrl("/assets/hotel_nhatrang.jpg")}
                         alt={brand.hotelName}
                         className="h-full w-full object-cover"
                       />
@@ -566,7 +569,7 @@ export default function App() {
                     </div>
                     <div className="relative h-36 bg-zinc-100">
                       <img
-                        src="/assets/spa_camlam.jpg"
+                        src={apiUrl("/assets/spa_camlam.jpg")}
                         alt={brand.spaName}
                         className="h-full w-full object-cover"
                       />
@@ -779,7 +782,7 @@ export default function App() {
                         <p className="text-[11px] text-zinc-500">
                           Mở trang đích tiếng Nga của cơ sở ngay trên di động.
                         </p>
-                        <a href={pitchData?.promoUrl || '/promo'} target="_blank" rel="noreferrer">
+                        <a href={pitchData?.promoUrl || apiUrl('/promo')} target="_blank" rel="noreferrer">
                           <Button variant="outline" size="sm" className="h-7 text-xs">
                             <Globe className="h-3 w-3" />
                             Mở trang khách Nga
@@ -918,7 +921,7 @@ export default function App() {
                     {latestBooking && (
                       <div className="space-y-2">
                         <a
-                          href={`/voucher/${encodeURIComponent(latestBooking.ref_code)}`}
+                          href={apiUrl(`/voucher/${encodeURIComponent(latestBooking.ref_code)}`)}
                           target="_blank"
                           rel="noreferrer"
                           className="block"
@@ -929,7 +932,7 @@ export default function App() {
                           </Button>
                         </a>
                         <a
-                          href={`/track/${encodeURIComponent(latestBooking.ref_code)}`}
+                          href={apiUrl(`/track/${encodeURIComponent(latestBooking.ref_code)}`)}
                           target="_blank"
                           rel="noreferrer"
                           className="block"
@@ -1440,7 +1443,7 @@ export default function App() {
                       Ghi nhận minh bạch cả đơn đặt lần đầu và đơn khách đặt thêm / bán chéo tự động qua hệ thống.
                     </CardDescription>
                   </div>
-                  <a href="/api/export-csv">
+                  <a href={apiUrl("/api/export-csv")}>
                     <Button size="sm">
                       <Download className="h-4 w-4" />
                       Xuất báo cáo đối soát Excel (CSV)
@@ -1465,7 +1468,7 @@ export default function App() {
                         <TableRow key={b.ref_code}>
                           <TableCell className="font-mono text-xs font-semibold">
                             <a
-                              href={`/voucher/${encodeURIComponent(b.ref_code)}`}
+                              href={apiUrl(`/voucher/${encodeURIComponent(b.ref_code)}`)}
                               target="_blank"
                               rel="noreferrer"
                               className="hover:underline"
@@ -1692,7 +1695,7 @@ export default function App() {
                     </TableHeader>
                     <TableBody>
                       {(hunterData.groups || []).map((g) => {
-                        const grpUtm = `${window.location.origin}/go?utm_source=telegram&utm_medium=group_seeding&utm_campaign=ru_direct&utm_content=${g.handle}&branch=${g.target === 'SPA_CL' ? 'spa' : g.target === 'HOTEL_NT' ? 'hotel' : 'all'}`;
+                        const grpUtm = `${window.location.origin}${APP_BASE}/go?utm_source=telegram&utm_medium=group_seeding&utm_campaign=ru_direct&utm_content=${g.handle}&branch=${g.target === 'SPA_CL' ? 'spa' : g.target === 'HOTEL_NT' ? 'hotel' : 'all'}`;
                         return (
                           <TableRow key={g.handle}>
                             <TableCell>

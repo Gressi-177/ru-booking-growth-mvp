@@ -5,6 +5,7 @@ import path from 'node:path';
 
 export default defineConfig({
   root: 'client',
+  base: './',
   plugins: [react(), tailwindcss()],
   build: {
     outDir: path.resolve('dist'),

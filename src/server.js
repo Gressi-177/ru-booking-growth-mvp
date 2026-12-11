@@ -76,7 +76,8 @@ function escapeHtml(str = '') {
 function getRequestOrigin(req) {
   const proto = (req.headers['x-forwarded-proto'] || 'http').split(',')[0].trim();
   const host = (req.headers['x-forwarded-host'] || req.headers['host'] || `localhost:${PORT}`).split(',')[0].trim();
-  return `${proto}://${host}`;
+  const prefix = (req.headers['x-forwarded-prefix'] || '').split(',')[0].trim().replace(/\/$/, '');
+  return `${proto}://${host}${prefix}`;
 }
 
 // Render Guest Russian QR E-Voucher Page (/voucher/:refCode) - Clean shadcn Zinc style
@@ -208,11 +209,11 @@ function renderReceptionTrackingPage(booking) {
 
     <button class="btn-outline" onclick="updateStatus('RESERVED')">1. Xác nhận đã giữ chỗ</button>
     <button class="btn-primary" onclick="updateStatus('CHECKED_IN')">2. Xác nhận khách đã đến quầy (Ghi sổ đối soát)</button>
-    <a class="back" href="/pitch">Quay về trang Đối tác & Sổ đối soát</a>
+    <a class="back" href="../pitch">Quay về trang Đối tác & Sổ đối soát</a>
   </div>
   <script>
     async function updateStatus(status) {
-      const res = await fetch('/api/bookings/${encodeURIComponent(booking.ref_code)}/status', {
+      const res = await fetch('../api/bookings/${encodeURIComponent(booking.ref_code)}/status', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status })
@@ -260,7 +261,7 @@ const server = http.createServer(async (req, res) => {
         return;
       }
 
-      res.writeHead(302, { Location: `/?sim_cid=${clickId}` });
+      res.writeHead(302, { Location: `./?sim_cid=${clickId}` });
       res.end();
       return;
     }
