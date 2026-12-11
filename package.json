@@ -1,0 +1,25 @@
+{
+  "name": "ru-booking-growth-mvp",
+  "version": "1.0.0",
+  "description": "MVP Hệ thống Kiếm Khách Nga, UTM Tracking, Telegram Bot Nurture (Cold->Warm) & Đối Soát Hoa Hồng Tháng cho 100 Phòng Hotel Nha Trang & 60 Phòng Spa Cam Lâm",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.89.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
+  }
+}

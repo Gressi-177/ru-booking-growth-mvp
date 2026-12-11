@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MVP Hệ Thống Kiếm Khách Nga & Đối Soát Hoa Hồng Tháng</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: #F1F5F9;
+      color: #0F172A;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .topbar h1 { font-size: 18px; font-weight: 700; }
+    .topbar p { font-size: 12.5px; color: #94A3B8; }
+    .topbar-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-top {
+      background: #1E293B;
+      color: #E2E8F0;
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-top.green { background: #059669; border-color: #10B981; color: #FFFFFF; }
+
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 22px 24px 40px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .kpi.highlight {
+      background: linear-gradient(135deg, #064E3B 0%, #047857 100%);
+      color: #FFFFFF;
+      border: none;
+    }
+    .kpi-label { font-size: 12px; font-weight: 600; color: #64748B; text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi.highlight .kpi-label { color: #A7F3D0; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 6px; }
+    .kpi-sub { font-size: 12px; color: #64748B; margin-top: 4px; }
+    .kpi.highlight .kpi-sub { color: #D1FAE5; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
+    }
+    .panel-head {
+      padding: 14px 18px;
+      background: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-head h2 { font-size: 15px; font-weight: 700; color: #0F172A; }
+    .panel-body { padding: 16px 18px; }
+
+    /* Telegram Simulator */
+    .utm-launcher {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+    .utm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    select, input, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .btn {
+      border: none;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-blue { background: #2563EB; color: #fff; }
+    .btn-amber { background: #D97706; color: #fff; }
+    .btn-green { background: #059669; color: #fff; }
+    .btn-slate { background: #E2E8F0; color: #1E293B; }
+
+    .tg-window {
+      background: #E5DDD5;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 16px 16px;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      height: 440px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .tg-header {
+      background: #2481CC;
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .tg-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .msg.in {
+      align-self: flex-end;
+      background: #EEFFDE;
+      color: #0F172A;
+    }
+    .msg.out {
+      align-self: flex-start;
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+    .tg-inline-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .tg-inline-btn {
+      background: rgba(36, 129, 204, 0.12);
+      color: #1D4ED8;
+      border: 1px solid rgba(36, 129, 204, 0.3);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tg-inline-btn:hover { background: rgba(36, 129, 204, 0.22); }
+    .tg-input {
+      background: #FFFFFF;
+      padding: 8px;
+      display: flex;
+      gap: 6px;
+      border-top: 1px solid #CBD5E1;
+    }
+
+    .nurture-bar {
+      margin-top: 10px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+    }
+    .nurture-btns { display: flex; gap: 6px; margin-top: 6px; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: #F8FAFC;
+      color: #475569;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    td { padding: 11px 12px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .bg-COLD { background: #E2E8F0; color: #334155; }
+    .bg-WARM { background: #FEF3C7; color: #92400E; }
+    .bg-HOT { background: #FFEDD5; color: #C2410C; }
+    .bg-BOOKED, .bg-PENDING, .bg-RESERVED { background: #DBEAFE; color: #1E40AF; }
+    .bg-CHECKED_IN { background: #D1FAE5; color: #065F46; }
+    .bg-SPA_CL { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .bg-HOTEL_NT { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+
+    .radar-item {
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #F8FAFC;
+      font-size: 13px;
+    }
+    .radar-reply {
+      margin-top: 8px;
+      background: #ECFDF5;
+      border-left: 3px solid #10B981;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .main-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>🇷🇺 HỆ THỐNG KIẾM KHÁCH NGA, TRACKING UTM & ĐỐI SOÁT HOA HỒNG THÁNG (MVP)</h1>
+      <p>Quỹ 100 Phòng Hotel Nha Trang (HH 15%) & 60 Phòng Spa Cam Lâm (HH 20%) • Tự động hóa Cold → Warm → QR Booking</p>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn-top green" href="/pitch">💼 Bản Pitch Đi Chốt Hợp Đồng (/pitch)</a>
+      <a class="btn-top" href="/hunter">🎯 Trung Tâm Săn Khách Nga (165k+)</a>
+      <a class="btn-top" href="/promo?utm_source=yandex&utm_medium=cpc&utm_campaign=ru_winter_promo" target="_blank">🌐 Trang Khách Nga</a>
+      <a class="btn-top" href="/api/export-csv">📥 Xuất CSV</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">1. Lượt Click Link UTM</div>
+        <div class="kpi-val" id="kpiClicks">0</div>
+        <div class="kpi-sub">Đã cấp click_id vào Bot</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">2. Tổng Khách Hỏi Giá (Leads)</div>
+        <div class="kpi-val" id="kpiLeads">0</div>
+        <div class="kpi-sub" id="kpiWarmSub">0 khách đã ấm (Warm/Booked)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">3. Tổng Đơn Đặt Phòng & Spa</div>
+        <div class="kpi-val" id="kpiBookings">0</div>
+        <div class="kpi-sub" id="kpiCheckinSub">0 đơn khách đã đến quầy</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">4. Doanh Thu Đã Check-in</div>
+        <div class="kpi-val" id="kpiGross">0đ</div>
+        <div class="kpi-sub">Doanh thu thực tế tại cơ sở</div>
+      </div>
+      <div class="kpi highlight">
+        <div class="kpi-label">5. Hoa Hồng Tháng Của Bạn</div>
+        <div class="kpi-val" id="kpiComm">0đ</div>
+        <div class="kpi-sub" id="kpiPipeComm">+ 0đ đang chờ khách đến</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- LEFT: LIVE RUSSIAN TELEGRAM BOT SIMULATOR + UTM LAUNCHER -->
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>💬 Test Trực Tiếp Phễu Telegram Bot Tiếng Nga</h2>
+            <span class="badge bg-CHECKED_IN" id="simStageBadge">COLD • 25đ</span>
+          </div>
+          <div class="panel-body">
+            <div class="utm-launcher">
+              <strong>Bước 1 → 2: Giả lập Khách Nga bấm Link gắn UTM vào Bot</strong>
+              <div class="utm-row">
+                <select id="utmSourceSel">
+                  <option value="telegram|seeding|group_nyachang_life">Group: Нячанг Life (Seeding)</option>
+                  <option value="radar_group|keyword_reply|chat_camranh_baidai">Radar Bắt Từ Khóa Group</option>
+                  <option value="yandex|cpc|search_otel_nhatrang">Yandex Direct Ads (CPC)</option>
+                  <option value="2gis|maps_profile|2gis_camlam_spa">Bản đồ 2GIS / Yandex Maps</option>
+                </select>
+                <select id="utmBranchSel">
+                  <option value="all">Cho khách tự chọn (Hotel/Spa)</option>
+                  <option value="spa">Đổ thẳng nhánh 60 Spa Cam Lâm</option>
+                  <option value="hotel">Đổ thẳng 100 Hotel Nha Trang</option>
+                </select>
+              </div>
+              <button class="btn btn-blue" style="width:100%; margin-top:8px;" onclick="launchNewTrackedGuest()">
+                🚀 Tạo Khách Nga Mới Bấm Link UTM Vào Bot
+              </button>
+            </div>
+
+            <div class="tg-window">
+              <div class="tg-header">
+                <div>
+                  <strong>Nha Trang & Cam Ranh VIP Bot</strong>
+                  <div style="font-size:11px; opacity:0.85;" id="simLeadMeta">Chưa chọn khách</div>
+                </div>
+                <span style="font-size:11px; background:rgba(0,0,0,0.2); padding:3px 8px; border-radius:99px;" id="simUtmTag">utm: direct</span>
+              </div>
+              <div class="tg-messages" id="tgMessages"></div>
+              <div class="tg-input">
+                <input id="tgTextInput" placeholder="Nhập tin nhắn khách Nga..." onkeydown="if(event.key==='Enter') sendFreeText()" />
+                <button class="btn btn-blue" onclick="sendFreeText()">Gửi</button>
+              </div>
+            </div>
+
+            <div class="nurture-bar">
+              <strong>Bước 3.5: Test Tự Động Nuôi Cold → Warm (Khi khách xem giá xong im lặng)</strong>
+              <div class="nurture-btns">
+                <button class="btn btn-amber" style="flex:1" onclick="triggerNurture(1)">⚡ Sau 4h</button>
+                <button class="btn btn-amber" style="flex:1" onclick="triggerNurture(2)">⚡ Sau 24h</button>
+                <button class="btn btn-amber" style="flex:1" onclick="triggerNurture(3)">⚡ Sau 72h (Hết hạn)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: MONTHLY COMMISSION LEDGER + RADAR + UTM ATTRIBUTION -->
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>📒 Sổ Cái Đối Soát Hoa Hồng Tháng (Bước 4, 5 & 6)</h2>
+            <span style="font-size:12px; color:#64748B;">Tự động cộng hoa hồng khi Lễ tân bấm Khách Đã Đến / Quét QR</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã QR / Đơn</th>
+                  <th>Khách Nga</th>
+                  <th>Cơ Sở & Dịch Vụ</th>
+                  <th>Nguồn UTM Gốc</th>
+                  <th>Trạng Thái</th>
+                  <th>Doanh Thu</th>
+                  <th>Hoa Hồng</th>
+                  <th>Thao Tác / Link</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>📡 Bước 1: Radar Bắt Từ Khóa Nhu Cầu Trong Group Nga (Read-Only, Không Spam)</h2>
+          </div>
+          <div class="panel-body">
+            <div style="display:grid; grid-template-columns: 200px 1fr auto; gap:8px; margin-bottom:14px;">
+              <input id="radarGroup" value="Камрань / Бай Зай Чат 🇻🇳" placeholder="Tên group Nga" />
+              <input id="radarText" value="Привет! Отдыхаем в Alma на Бай Зай, посоветуйте хороший спа или массаж с трансфером?" placeholder="Tin nhắn khách Nga trong group..." />
+              <button class="btn btn-green" onclick="testRadar()">🔍 Quét Từ Khóa</button>
+            </div>
+            <div id="radarList"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>🎯 Hiệu Quả Hoa Hồng Theo Nguồn UTM & Danh Sách Leads Đang Nuôi</h2>
+          </div>
+          <div class="panel-body" style="display:grid; grid-template-columns: 1fr 1.4fr; gap:18px;">
+            <div>
+              <h3 style="font-size:13px; margin-bottom:8px; color:#475569;">Doanh thu & Hoa hồng theo Nguồn UTM</h3>
+              <table>
+                <thead>
+                  <tr><th>Nguồn UTM</th><th>Số Đơn</th><th>Hoa Hồng</th></tr>
+                </thead>
+                <tbody id="utmStatsTbody"></tbody>
+              </table>
+            </div>
+            <div>
+              <h3 style="font-size:13px; margin-bottom:8px; color:#475569;">Pipeline Leads (Bấm vào khách để mở khung Chat)</h3>
+              <table>
+                <thead>
+                  <tr><th>Khách Nga</th><th>Nguồn UTM</th><th>Điểm / Nhiệt độ</th><th>Mở Chat</th></tr>
+                </thead>
+                <tbody id="leadsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentSimId = '';
+
+    function fmtVnd(n) {
+      return Number(n || 0).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function esc(s = '') {
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    async function loadOverview() {
+      const res = await fetch('/api/overview');
+      const data = await res.json();
+
+      document.getElementById('kpiClicks').textContent = data.kpis.totalClicks;
+      document.getElementById('kpiLeads').textContent = data.kpis.totalLeads;
+      document.getElementById('kpiWarmSub').textContent = `${data.kpis.warmOrHotLeads} khách Warm / Đã đặt`;
+      document.getElementById('kpiBookings').textContent = data.kpis.totalBookings;
+      document.getElementById('kpiCheckinSub').textContent = `${data.kpis.checkedInCount} đơn đã Check-in tính tiền`;
+      document.getElementById('kpiGross').textContent = fmtVnd(data.kpis.confirmedGrossVnd);
+      document.getElementById('kpiComm').textContent = fmtVnd(data.kpis.confirmedCommissionVnd);
+      document.getElementById('kpiPipeComm').textContent = `+ ${fmtVnd(data.kpis.pipelineCommissionVnd)} chờ khách đến quầy`;
+
+      // Render Bookings Ledger
+      const bTbody = document.getElementById('bookingsTbody');
+      bTbody.innerHTML = data.bookings.map((b) => `
+        <tr>
+          <td>
+            <strong>#${esc(b.ref_code)}</strong>
+            ${b.is_repeat ? '<div style="font-size:10.5px;color:#059669;font-weight:700;">★ Đơn Upsell lần 2</div>' : ''}
+          </td>
+          <td>
+            <div><strong>${esc(b.guest_name)}</strong></div>
+            <div style="font-size:11.5px;color:#64748B;">${esc(b.booking_date)} (${esc(b.guests_count)})</div>
+          </td>
+          <td>
+            <span class="badge bg-${esc(b.facility)}">${b.facility === 'SPA_CL' ? '🌿 Spa Cam Lâm' : '🏨 Hotel Nha Trang'}</span>
+            <div style="font-size:12px;margin-top:3px;">${esc(b.service_name)}</div>
+          </td>
+          <td>
+            <code>${esc(b.utm_source)}</code>
+            <div style="font-size:11px;color:#64748B;">${esc(b.utm_content || b.utm_campaign)}</div>
+          </td>
+          <td><span class="badge bg-${esc(b.status)}">${b.status === 'CHECKED_IN' ? '🏁 Đã Đến' : b.status === 'RESERVED' ? '✅ Giữ Chỗ' : '⏳ Mới Đặt'}</span></td>
+          <td>${fmtVnd(b.gross_amount_vnd)}</td>
+          <td><strong style="color:#059669;">${fmtVnd(b.commission_vnd)}</strong> <span style="font-size:11px;color:#64748B;">(${Math.round(b.commission_rate * 100)}%)</span></td>
+          <td>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <a href="/voucher/${encodeURIComponent(b.ref_code)}" target="_blank" class="btn btn-slate" style="text-decoration:none;padding:5px 8px;">🎫 QR Khách</a>
+              ${b.status !== 'CHECKED_IN'
+                ? `<button class="btn btn-green" style="padding:5px 8px;" onclick="quickCheckIn('${esc(b.ref_code)}')">🏁 Lễ Tân Duyệt Đến</button>`
+                : `<a href="/track/${encodeURIComponent(b.ref_code)}" target="_blank" class="btn btn-slate" style="text-decoration:none;padding:5px 8px;">🔗 Phiếu</a>`
+              }
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      // Render UTM breakdown
+      document.getElementById('utmStatsTbody').innerHTML = data.byUtmSource.map((u) => `
+        <tr>
+          <td><strong>${esc(u.utm_source)}</strong></td>
+          <td>${u.bookings_count} đơn</td>
+          <td style="color:#059669;font-weight:700;">${fmtVnd(u.commission_vnd)}</td>
+        </tr>
+      `).join('');
+
+      // Render Leads list
+      document.getElementById('leadsTbody').innerHTML = data.leads.map((l) => `
+        <tr>
+          <td><strong>${esc(l.first_name)}</strong></td>
+          <td style="font-size:11.5px;">${esc(l.utm_source)} / ${esc(l.utm_content || l.utm_campaign)}</td>
+          <td><span class="badge bg-${esc(l.stage)}">${esc(l.stage)} • ${l.lead_score}đ</span></td>
+          <td><button class="btn btn-slate" style="padding:4px 8px;" onclick="selectSimLead('${esc(l.telegram_id)}')">Chat</button></td>
+        </tr>
+      `).join('');
+
+      // Render Radar Alerts
+      document.getElementById('radarList').innerHTML = data.radarAlerts.slice(0, 4).map((r) => `
+        <div class="radar-item">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <strong>${esc(r.group_name)} • <span style="color:#2563EB;">${esc(r.author_name)}</span></strong>
+            <span class="badge bg-${esc(r.detected_intent)}">${r.detected_intent === 'SPA_CL' ? 'Nhu cầu: Spa Cam Lâm' : 'Nhu cầu: Hotel Nha Trang'} (Từ khóa: ${esc(r.matched_keywords)})</span>
+          </div>
+          <div style="margin-top:5px; color:#334155;">“${esc(r.message_text)}”</div>
+          <div class="radar-reply">
+            <strong>Gợi ý trả lời tiếng Nga (kèm Link gắn sẵn UTM riêng):</strong><br/>
+            ${esc(r.suggested_reply_ru)}
+            <div style="margin-top:6px;">
+              <a href="${esc(r.utm_link)}&sim=1" class="btn btn-blue" style="text-decoration:none; display:inline-block; padding:4px 10px;">⚡ Bấm thử đóng vai vị khách Nga này click vào Link</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderChatWindow(lead, messages) {
+      if (lead) {
+        document.getElementById('simLeadMeta').textContent = `${lead.first_name} (${lead.telegram_id})`;
+        document.getElementById('simUtmTag').textContent = `utm: ${lead.utm_source}/${lead.utm_content || lead.utm_campaign}`;
+        const badge = document.getElementById('simStageBadge');
+        badge.className = `badge bg-${lead.stage}`;
+        badge.textContent = `${lead.stage} • ${lead.lead_score}đ`;
+      }
+      const box = document.getElementById('tgMessages');
+      if (!messages || messages.length === 0) {
+        box.innerHTML = '<div style="text-align:center;color:#64748B;margin-top:40px;font-size:13px;">Bấm nút <b>"🚀 Tạo Khách Nga Mới Bấm Link UTM Vào Bot"</b> phía trên để trải nghiệm trọn bộ luồng tiếng Nga!</div>';
+        return;
+      }
+      box.innerHTML = messages.map((m) => {
+        let btns = [];
+        try { btns = JSON.parse(m.buttons_json || '[]'); } catch (_) {}
+        const btnsHtml = (m.direction === 'out' && btns.length > 0)
+          ? `<div class="tg-inline-btns">${btns.map((b) =>
+              `<button class="tg-inline-btn" onclick="clickBotButton('${esc(b.data)}', '${esc(b.label)}')">${esc(b.label)}</button>`
+            ).join('')}</div>`
+          : '';
+        // Auto linkify voucher URLs
+        const safeText = esc(m.text).replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" style="color:#2563EB;font-weight:700;">$1</a>');
+        return `<div class="msg ${m.direction}">${safeText}${btnsHtml}</div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function selectSimLead(telegramId) {
+      currentSimId = telegramId;
+      const res = await fetch(`/api/sim/messages?telegram_id=${encodeURIComponent(telegramId)}`);
+      const data = await res.json();
+      renderChatWindow(data.lead, data.messages);
+    }
+
+    async function launchNewTrackedGuest() {
+      const [src, med, content] = document.getElementById('utmSourceSel').value.split('|');
+      const branch = document.getElementById('utmBranchSel').value;
+      const url = `/go?utm_source=${encodeURIComponent(src)}&utm_medium=${encodeURIComponent(med)}&utm_campaign=ru_growth_mvp&utm_content=${encodeURIComponent(content)}&branch=${encodeURIComponent(branch)}&sim=1`;
+      window.location.href = url;
+    }
+
+    async function startSessionFromCid(cid) {
+      const names = ['Алексей М.', 'Мария К.', 'Денис С.', 'Наталья В.', 'Артем Р.'];
+      const pickName = names[Math.floor(Math.random() * names.length)];
+      currentSimId = 'sim_' + Math.random().toString(36).slice(2, 8);
+
+      const res = await fetch('/api/sim/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          telegramId: currentSimId,
+          firstName: pickName,
+          username: 'ru_guest_' + currentSimId.slice(-4),
+          text: `/start ${cid}`
+        })
+      });
+      const data = await res.json();
+      renderChatWindow(data.lead, data.messages);
+      await loadOverview();
+    }
+
+    async function clickBotButton(callbackData, label) {
+      if (!currentSimId) return;
+      const res = await fetch('/api/sim/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          telegramId: currentSimId,
+          text: label,
+          callbackData
+        })
+      });
+      const data = await res.json();
+      renderChatWindow(data.lead, data.messages);
+      await loadOverview();
+    }
+
+    async function sendFreeText() {
+      const inp = document.getElementById('tgTextInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      if (!currentSimId) currentSimId = 'sim_' + Math.random().toString(36).slice(2, 8);
+      inp.value = '';
+      const res = await fetch('/api/sim/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ telegramId: currentSimId, text })
+      });
+      const data = await res.json();
+      renderChatWindow(data.lead, data.messages);
+      await loadOverview();
+    }
+
+    async function triggerNurture(step) {
+      if (!currentSimId) {
+        alert('Hãy bấm tạo khách Nga mới vào Bot trước để test bắn tin nuôi dưỡng!');
+        return;
+      }
+      const res = await fetch('/api/nurture/trigger', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ telegramId: currentSimId, step })
+      });
+      const data = await res.json();
+      renderChatWindow(data.lead, data.messages);
+      await loadOverview();
+    }
+
+    async function quickCheckIn(refCode) {
+      await fetch(`/api/bookings/${encodeURIComponent(refCode)}/status`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'CHECKED_IN' })
+      });
+      await loadOverview();
+      if (currentSimId) await selectSimLead(currentSimId);
+    }
+
+    async function testRadar() {
+      const groupName = document.getElementById('radarGroup').value;
+      const messageText = document.getElementById('radarText').value;
+      const res = await fetch('/api/radar/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ groupName, authorName: '@live_test_ru', messageText })
+      });
+      const data = await res.json();
+      if (!data.matched) {
+        alert('Tin nhắn không khớp nhu cầu Phòng/Spa: ' + data.reason);
+      }
+      await loadOverview();
+    }
+
+    (async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const simCid = params.get('sim_cid');
+      if (simCid) {
+        window.history.replaceState({}, '', '/');
+        await startSessionFromCid(simCid);
+      } else {
+        await loadOverview();
+        renderChatWindow(null, []);
+      }
+    })();
+  </script>
+</body>
+</html>

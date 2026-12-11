@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Прямое бронирование — Нячанг & Камрань</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #FAFAFA;
+      color: #09090B;
+      min-height: 100vh;
+      padding: 40px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 880px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 36px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #E4E4E7;
+      background: #FFFFFF;
+      color: #3F3F46;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: #09090B;
+    }
+    .sub {
+      color: #71717A;
+      font-size: 15px;
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .photo { width: 100%; height: 200px; object-fit: cover; display: block; border-bottom: 1px solid #E4E4E7; }
+    .body { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+    .meta {
+      display: inline-block;
+      background: #F4F4F5;
+      color: #18181B;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .card h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 12px; color: #09090B; }
+    .list { list-style: none; color: #52525B; font-size: 13.5px; line-height: 1.65; margin-bottom: 22px; }
+    .list li { padding-left: 16px; position: relative; margin-bottom: 6px; }
+    .list li::before { content: "•"; position: absolute; left: 0; color: #18181B; font-weight: 700; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+    .btn-primary { background: #18181B; color: #FAFAFA; }
+    .btn-primary:hover { background: #27272A; }
+    .btn-outline { background: #FFFFFF; color: #18181B; border: 1px solid #E4E4E7; }
+    .btn-outline:hover { background: #F4F4F5; }
+    .foot { margin-top: 28px; text-align: center; font-size: 12.5px; color: #71717A; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="pill">Русскоязычный сервис прямого бронирования • Без зарубежной карты</div>
+      <h1>Отель у моря в Нячанге и СПА-комплекс в Камрани</h1>
+      <p class="sub">Выберите направление, чтобы получить персональный QR-ваучер на скидку до 20% и моментальное подтверждение в Telegram.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <img class="photo" src="/assets/hotel_nhatrang.jpg" alt="Hotel Nha Trang" />
+        <div class="body">
+          <div>
+            <span class="meta">100 номеров • Первая линия Нячанг</span>
+            <h2>Отель у моря в Нячанге (Скидка -15%)</h2>
+            <ul class="list">
+              <li>3 минуты пешком до пляжа, рядом кафе и обмен валюты</li>
+              <li>Бронирование напрямую без предоплаты картой Visa/Mastercard</li>
+              <li>Оплата при заселении: донги, доллары или перевод в рублях</li>
+              <li>Бонус гостям: скидка -25% в СПА рядом с аэропортом перед вылетом</li>
+            </ul>
+          </div>
+          <a id="btnHotel" class="btn btn-primary" href="/go?branch=hotel">Подобрать номер и получить QR (-15%)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="photo" src="/assets/spa_camlam.jpg" alt="Spa Cam Lam" />
+        <div class="body">
+          <div>
+            <span class="meta">60 кабинетов • Пляж Бай Зай (Камрань)</span>
+            <h2>СПА-комплекс в Камрани (Скидка -20%)</h2>
+            <ul class="list">
+              <li>Бесплатный трансфер туда и обратно от любого отеля Бай Зай</li>
+              <li>Стоимость в 2 раза выгоднее спа-центров внутри резортов</li>
+              <li>Арома-релакс, свежее Алоэ после солнца и программы перед вылетом</li>
+              <li>Подача бесплатного автомобиля к ресепшену за 10 минут</li>
+            </ul>
+          </div>
+          <a id="btnSpa" class="btn btn-primary" href="/go?branch=spa">Получить купон -20% и заказать трансфер</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      Персональный QR-ваучер предъявляется администратору на стойке ресепшена при визите.
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (!params.get('utm_source')) params.set('utm_source', 'qr_pitch');
+    if (!params.get('utm_medium')) params.set('utm_medium', 'mobile_scan');
+    if (!params.get('utm_campaign')) params.set('utm_campaign', 'ru_promo_landing');
+
+    const hotelParams = new URLSearchParams(params);
+    hotelParams.set('branch', 'hotel');
+    hotelParams.set('sim', '1');
+
+    const spaParams = new URLSearchParams(params);
+    spaParams.set('branch', 'spa');
+    spaParams.set('sim', '1');
+
+    document.getElementById('btnHotel').href = '/go?' + hotelParams.toString();
+    document.getElementById('btnSpa').href = '/go?' + spaParams.toString();
+  </script>
+</body>
+</html>

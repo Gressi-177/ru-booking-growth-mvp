@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trung Tâm Săn Khách Nga Thật (165.000+ Members Nha Trang & Cam Lâm)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; background: #F1F5F9; color: #0F172A; line-height: 1.5; }
+    .topbar { background: #0F172A; color: #fff; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .topbar h1 { font-size: 18px; font-weight: 800; }
+    .topbar p { font-size: 12.5px; color: #94A3B8; }
+    .btn-top { background: #1E293B; color: #F8FAFC; border: 1px solid #334155; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .btn-top.green { background: #059669; border-color: #10B981; }
+
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 22px 24px 50px; }
+
+    .cmd-box {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      color: #F8FAFC;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .cmd-box h2 { font-size: 17px; margin-bottom: 6px; color: #6EE7B7; }
+    .cmd-box p { font-size: 13.5px; color: #CBD5E1; margin-bottom: 10px; }
+    pre {
+      background: #020617;
+      border: 1px solid #334155;
+      color: #38BDF8;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      overflow-x: auto;
+      font-family: "SF Mono", Menlo, monospace;
+    }
+
+    .panel { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; margin-bottom: 22px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+    .panel-head { padding: 14px 20px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .panel-head h2 { font-size: 15.5px; font-weight: 800; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; padding: 11px 14px; background: #F8FAFC; color: #475569; font-size: 11.5px; text-transform: uppercase; border-bottom: 1px solid #E2E8F0; }
+    td { padding: 12px 14px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .b-spa { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .b-hotel { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .b-both { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+
+    .btn { border: none; padding: 7px 11px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-blue { background: #2563EB; color: #fff; }
+    .btn-green { background: #059669; color: #fff; }
+    .btn-slate { background: #E2E8F0; color: #1E293B; }
+
+    .templates-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 18px 20px; }
+    .tpl-card { border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; background: #F8FAFC; }
+    .tpl-card h3 { font-size: 14px; margin-bottom: 8px; }
+    .tpl-box { background: #fff; border: 1px solid #CBD5E1; border-radius: 8px; padding: 12px; font-size: 12.5px; white-space: pre-wrap; margin-bottom: 10px; }
+
+    @media (max-width: 1024px) {
+      .cmd-box, .templates-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>🎯 TRUNG TÂM SĂN KHÁCH NGA THẬT (NHA TRANG & CAM LÂM / BÃI DÀI)</h1>
+      <p>15+ Group Telegram Nga Có Thật (165.000+ Thành Viên) • Lọc Khách Đang Mở Miệng Hỏi Phòng & Spa • Bỏ 100% Cò Môi Giới</p>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-top green" onclick="refreshLiveMemberCounts()">🔄 Cập Nhật Số Người Đang Online Thật</button>
+      <a class="btn-top" href="/">← Về Bảng Tracking & Đối Soát Hoa Hồng</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="cmd-box">
+      <div>
+        <h2>⚡ Cách Quét Ra Danh Sách @username Khách Nga Đang Hỏi Phòng / Spa Trong 5 Ngày Qua</h2>
+        <p>Tool Python <code>hunt_russian_leads.py</code> đã cài sẵn bộ lọc ngữ pháp tiếng Nga: <b>CHỈ BẮT</b> khách dùng động từ đi mua/thuê (<i>сниму, ищу отель, посоветуйте спа/массаж</i>) và <b>XÓA SẠCH</b> bài cò rao bán (<i>сдам, предлагаем</i>). Toàn bộ khách thật sẽ đổ thẳng xuống bảng bên dưới kèm nút mở chat trực tiếp!</p>
+        <p style="font-size:12px; color:#94A3B8;">Lấy <code>API_ID</code> & <code>API_HASH</code> miễn phí trong 30 giây tại <a href="https://my.telegram.org" target="_blank" style="color:#38BDF8;">https://my.telegram.org</a> → API development tools.</p>
+      </div>
+      <div>
+        <pre>bash /Users/doantran/.gemini/antigravity/scratch/ru-booking-growth-mvp/hunter/run_hunter.sh</pre>
+      </div>
+    </div>
+
+    <!-- REAL HUNTED LEADS INBOX -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>🔥 Danh Sách Khách Nga Đang Hỏi Tìm Phòng / Spa Quét Về (<span id="huntedCount">0</span> khách)</h2>
+        <span style="font-size:12px; color:#64748B;">Bấm "Copy Câu Chào + Mở Chat" để gửi tin tư vấn kèm Link khóa UTM của bạn</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Thời Gian</th>
+              <th>Nhu Cầu</th>
+              <th>Từ Group Nga</th>
+              <th>Tài Khoản Khách</th>
+              <th>Nội Dung Khách Nga Đang Hỏi</th>
+              <th>Hành Động Chốt Nóng</th>
+            </tr>
+          </thead>
+          <tbody id="huntedTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VERIFIED 15+ REAL RUSSIAN TELEGRAM COMMUNITIES -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>🗺️ Danh Bạ 14 Mỏ Khách Nga Thật Đã Xác Thực Live Trên Telegram (165.000+ Thành Viên)</h2>
+        <span id="liveStatus" style="font-size:12px; color:#059669; font-weight:700;">✓ Đã xác thực trạng thái hoạt động thực tế</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Handle Group Thật</th>
+              <th>Tên Cộng Đồng</th>
+              <th>Quy Mô & Đang Online</th>
+              <th>Mỏ Khách Cho Tài Sản</th>
+              <th>Cách Đánh Ra Khách Tại Group Này</th>
+              <th>Mở Group & Lấy Link UTM</th>
+            </tr>
+          </thead>
+          <tbody id="groupsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- READY-TO-POST RUSSIAN NATIVE TEMPLATES -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>📋 Mẫu Bài Đăng & Câu Trả Lời Tiếng Nga Tự Nhiên (Đã Gài Sẵn Link Tracking UTM)</h2>
+      </div>
+      <div class="templates-grid">
+        <div class="tpl-card">
+          <h3>🏨 Mẫu 1: Đăng miễn phí vào @nhatrang_house / @niachang_arenda (100 Phòng Hotel Nha Trang)</h3>
+          <div class="tpl-box" id="tplHotel">🏨 Свободные номера в отеле у моря в Нячанге (3 мин до пляжа, рядом кафе и обмен валют)!
+✅ Бронь БЕЗ иностранной карты Visa/Mastercard
+✅ Оплата на месте: донги / доллары / перевод в рублях
+✅ Посуточно на отпуск и спецтариф от 14 ночей на зимовку
+🎁 По купону в нашем Telegram-боте скидка -15% + реальные видео номеров:
+👉 {{HOTEL_UTM_LINK}}</div>
+          <button class="btn btn-blue" onclick="copyText('tplHotel')">📋 Copy Bài Đăng Hotel Nha Trang</button>
+        </div>
+
+        <div class="tpl-card">
+          <h3>🌿 Mẫu 2: Seeding / Trả lời khách trong @selectumnoa & @kamran_chat (60 Phòng Spa Cam Lâm)</h3>
+          <div class="tpl-box" id="tplSpa">🌿 Отдыхаете на Бай Зай / в Камрани (Selectum, Swandor, Alma, Mövenpick)?
+Приглашаем в большой СПА-комплекс (60 приватных кабинетов) в 7–10 минутах от вашего отеля!
+🚐 БЕСПЛАТНЫЙ трансфер туда и обратно прямо от ресепшена
+☀️ Арома-массаж 90 мин, свежее Алоэ после солнца и СПА перед вылетом в аэропорт
+🎁 Заберите купон на скидку -20% и закажите бесплатное авто за 30 секунд в боте:
+👉 {{SPA_UTM_LINK}}</div>
+          <button class="btn btn-green" onclick="copyText('tplSpa')">📋 Copy Bài Đăng Spa Cam Lâm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const baseOrigin = window.location.origin;
+    document.getElementById('tplHotel').textContent = document.getElementById('tplHotel').textContent
+      .replace('{{HOTEL_UTM_LINK}}', `${baseOrigin}/go?utm_source=telegram&utm_medium=free_listing&utm_campaign=nt_hotel_direct&utm_content=nhatrang_house&branch=hotel`);
+    document.getElementById('tplSpa').textContent = document.getElementById('tplSpa').textContent
+      .replace('{{SPA_UTM_LINK}}', `${baseOrigin}/go?utm_source=telegram&utm_medium=resort_chat&utm_campaign=cl_spa_shuttle&utm_content=selectum_kamran&branch=spa`);
+
+    function esc(s = '') {
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function copyRaw(txt) {
+      navigator.clipboard.writeText(txt);
+      alert('Đã copy vào bộ nhớ tạm!');
+    }
+
+    function copyText(id) {
+      copyRaw(document.getElementById(id).textContent);
+    }
+
+    async function loadHunterData() {
+      const res = await fetch('/api/hunter/data');
+      const data = await res.json();
+
+      // Render Verified Groups
+      document.getElementById('groupsTbody').innerHTML = data.groups.map((g) => {
+        const utmUrl = `${baseOrigin}/go?utm_source=telegram&utm_medium=group_seeding&utm_campaign=${g.target === 'SPA_CL' ? 'cl_spa' : 'nt_hotel'}&utm_content=${g.handle}&branch=${g.target === 'SPA_CL' ? 'spa' : g.target === 'HOTEL_NT' ? 'hotel' : 'all'}`;
+        const badgeCls = g.target === 'SPA_CL' ? 'b-spa' : g.target === 'HOTEL_NT' ? 'b-hotel' : 'b-both';
+        const badgeTxt = g.target === 'SPA_CL' ? '🌿 60 Spa Cam Lâm' : g.target === 'HOTEL_NT' ? '🏨 100 Hotel Nha Trang' : '🔥 Cả Hotel & Spa';
+        return `
+          <tr>
+            <td><strong>@${esc(g.handle)}</strong></td>
+            <td>${esc(g.title)}</td>
+            <td><strong style="color:#0F172A;">${esc(g.members)}</strong></td>
+            <td><span class="badge ${badgeCls}">${badgeTxt}</span></td>
+            <td style="font-size:12.5px; color:#334155;">${esc(g.tactic)}</td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <a class="btn btn-blue" href="https://t.me/${encodeURIComponent(g.handle)}" target="_blank">↗ Mở Telegram</a>
+                <button class="btn btn-slate" onclick="copyRaw('${utmUrl}')">🔗 Copy Link UTM</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Render Hunted Buyer Leads
+      document.getElementById('huntedCount').textContent = data.huntedLeads.length;
+      if (data.huntedLeads.length === 0) {
+        document.getElementById('huntedTbody').innerHTML = `
+          <tr><td colspan="6" style="text-align:center; padding:26px; color:#64748B;">
+            Chưa chạy lệnh quét tài khoản thật. Chạy lệnh <code>python3 hunter/hunt_russian_leads.py --days 5</code> ở khung đen phía trên để lôi toàn bộ khách Nga đang hỏi phòng & Spa trong 14 group thật về đây!
+          </td></tr>`;
+      } else {
+        document.getElementById('huntedTbody').innerHTML = data.huntedLeads.map((l) => {
+          const isSpa = l.intent === 'SPA_CL';
+          const utmLink = `${baseOrigin}/go?utm_source=hunter_dm&utm_medium=direct_outreach&utm_campaign=${isSpa ? 'cl_spa' : 'nt_hotel'}&utm_content=${encodeURIComponent(l.group_handle.replace('@',''))}&branch=${isSpa ? 'spa' : 'hotel'}`;
+          const dmScript = isSpa
+            ? `Здравствуйте! Увидел ваш вопрос в ${l.group_handle} 🌿 Рядом с вами в Камрани работает большой СПА-комплекс (60 кабинетов) с БЕСПЛАТНЫМ трансфером от отеля и скидкой -20%. Посмотреть цены и заказать авто можно тут: ${utmLink}`
+            : `Здравствуйте! Увидел ваш запрос по жилью в ${l.group_handle} 🏨 В нашем отеле в Нячанге (3 мин до моря) есть свободные номера, бронь без иностранной карты (рубли/наличные) + скидка -15% в боте: ${utmLink}`;
+          return `
+            <tr>
+              <td style="white-space:nowrap; font-size:12px; color:#64748B;">${esc(l.found_at)}</td>
+              <td><span class="badge ${isSpa ? 'b-spa' : 'b-hotel'}">${isSpa ? '🌿 Cần Spa Cam Lâm' : '🏨 Cần Hotel Nha Trang'}</span></td>
+              <td><strong>${esc(l.group_handle)}</strong></td>
+              <td><strong style="color:#2563EB;">${esc(l.author)}</strong></td>
+              <td style="max-width:440px;">“${esc(l.text)}”</td>
+              <td style="white-space:nowrap;">
+                <button class="btn btn-green" onclick='copyRaw(${JSON.stringify(dmScript)})'>📋 1. Copy Câu Chào RU</button>
+                <a class="btn btn-blue" href="${esc(l.message_url)}" target="_blank">💬 2. Nhảy Tới Tin Nhắn</a>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    async function refreshLiveMemberCounts() {
+      document.getElementById('liveStatus').textContent = '⏳ Đang kết nối t.me kiểm tra số người online thực tế...';
+      await fetch('/api/hunter/refresh-groups', { method: 'POST' });
+      await loadHunterData();
+      document.getElementById('liveStatus').textContent = '✓ Vừa cập nhật số người đang online trực tiếp từ Telegram!';
+    }
+
+    loadHunterData();
+  </script>
+</body>
+</html>

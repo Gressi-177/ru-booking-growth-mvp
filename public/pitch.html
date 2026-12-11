@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giải Pháp Lấp Đầy Quỹ Phòng Khách Nga — Nha Trang & Cam Lâm</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: #F8FAFC;
+      color: #0F172A;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero {
+      background: linear-gradient(135deg, #090D16 0%, #0F172A 55%, #064E3B 100%);
+      color: #FFFFFF;
+      padding: 44px 24px 56px;
+      position: relative;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+    }
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 99px;
+      background: #10B981;
+      box-shadow: 0 0 14px #10B981;
+    }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #E2E8F0;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.16); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .pill-zero {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6EE7B7;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .hero p.lead {
+      font-size: 16px;
+      color: #CBD5E1;
+      margin-bottom: 24px;
+      max-width: 620px;
+    }
+    .hero-guarantees {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .g-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .g-box strong { display: block; font-size: 15px; color: #F8FAFC; margin-bottom: 3px; }
+    .g-box span { font-size: 12px; color: #94A3B8; }
+
+    .asset-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .asset-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+    .asset-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      background: #1E293B;
+      display: block;
+    }
+    .asset-info { padding: 14px 16px; }
+    .asset-tag { font-size: 11px; font-weight: 800; color: #6EE7B7; text-transform: uppercase; letter-spacing: 0.5px; }
+    .asset-info h3 { font-size: 15.5px; margin: 4px 0 6px; color: #fff; }
+    .asset-info p { font-size: 12px; color: #94A3B8; line-height: 1.45; }
+    .synergy-banner {
+      grid-column: 1 / -1;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-size: 12.5px;
+      color: #DBEAFE;
+    }
+
+    /* Sections */
+    .section { padding: 38px 24px 10px; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .sec-step {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #059669;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+    .sec-head h2 { font-size: 24px; font-weight: 800; color: #0F172A; }
+    .sec-head p { font-size: 14px; color: #475569; max-width: 720px; margin-top: 4px; }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+
+    /* Section 1: Live Russian Demand Proof */
+    .proof-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #0F172A;
+      color: #fff;
+      padding: 16px 24px;
+      gap: 16px;
+    }
+    .ps-item strong { font-size: 22px; color: #6EE7B7; display: block; }
+    .ps-item span { font-size: 12.5px; color: #94A3B8; }
+
+    .leads-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 20px;
+      background: #F8FAFC;
+    }
+    .lead-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .lead-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .b-hot { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+    .b-spa { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .b-hotel { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .vi-box {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+    .ru-quote {
+      font-size: 12.5px;
+      color: #64748B;
+      background: #F8FAFC;
+      border-left: 3px solid #CBD5E1;
+      padding: 7px 10px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+    .lead-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #64748B;
+    }
+    .link-verify {
+      color: #2563EB;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    /* Section 2: Live Mobile QR + Simulator + Reception 1-Tap */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr 360px;
+      gap: 18px;
+    }
+    .qr-pitch-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .qr-pitch-card img {
+      width: 200px;
+      height: 200px;
+      margin: 12px auto;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 8px;
+    }
+    .phone-frame {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+    }
+    .phone-head {
+      background: #2481CC;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .phone-msgs {
+      flex: 1;
+      background: #E5DDD5;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .msg.in { align-self: flex-end; background: #EEFFDE; }
+    .msg.out { align-self: flex-start; background: #FFFFFF; }
+    .tg-btns { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .tg-btn {
+      background: rgba(36, 129, 204, 0.12);
+      color: #1D4ED8;
+      border: 1px solid rgba(36, 129, 204, 0.3);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tg-btn:hover { background: rgba(36, 129, 204, 0.22); }
+    .phone-bar {
+      padding: 10px 12px;
+      background: #F8FAFC;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ops-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .btn {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-blue { background: #2563EB; color: #fff; }
+    .btn-green { background: #059669; color: #fff; }
+    .btn-amber { background: #D97706; color: #fff; }
+    .btn-slate { background: #F1F5F9; color: #0F172A; border: 1px solid #CBD5E1; }
+
+    /* Section 3: ROI Calculator */
+    .roi-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      padding: 26px;
+      align-items: center;
+    }
+    .slider-group { margin-bottom: 20px; }
+    .slider-label { display: flex; justify-content: space-between; font-weight: 700; font-size: 14.5px; margin-bottom: 8px; }
+    .slider-label span:last-child { color: #2563EB; font-size: 16px; }
+    input[type="range"] { width: 100%; accent-color: #059669; cursor: pointer; }
+    .roi-result {
+      background: linear-gradient(135deg, #0F172A 0%, #064E3B 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .roi-big { font-size: 34px; font-weight: 800; color: #6EE7B7; margin: 6px 0 14px; }
+    .roi-row { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.14); font-size: 14px; }
+
+    /* Section 4: Partner Ledger */
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { text-align: left; padding: 12px 16px; background: #F8FAFC; color: #475569; font-size: 11.5px; text-transform: uppercase; border-bottom: 1px solid #E2E8F0; }
+    td { padding: 13px 16px; border-bottom: 1px solid #F1F5F9; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.65);
+      z-index: 50;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .modal {
+      background: #fff;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .modal input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      margin: 6px 0 14px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid, .demo-grid, .roi-grid, .leads-grid { grid-template-columns: 1fr; }
+      .proof-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="container">
+      <div class="nav-bar">
+        <div class="brand-logo">
+          <div class="logo-dot"></div>
+          <span>RUSSIAN DIRECT BOOKING ENGINE • NHA TRANG & CAM LÂM</span>
+        </div>
+        <div class="nav-actions">
+          <button class="btn-ghost" onclick="openBrandModal()">⚙️ Tùy chỉnh Tên Hotel / Spa Khách Hàng</button>
+          <a class="btn-ghost" href="/promo?utm_source=partner_demo&utm_campaign=vip_ru" target="_blank">🇷🇺 Xem Trang Khách Nga</a>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="pill-zero">HỢP TÁC THEO HIỆU QUẢ THỰC TẾ • 0Đ CHI PHÍ CỐ ĐỊNH BAN ĐẦU</div>
+          <h1>Hệ Thống Tự Động Kéo Khách Nga & Lấp Đầy Quỹ Phòng 24/7</h1>
+          <p class="lead">
+            Giải pháp trọn gói thiết kế riêng cho tổ hợp <strong id="brandHotelHero">Azure Bay Hotel Nha Trang (100 Phòng)</strong> &
+            <strong id="brandSpaHero">Cam Lâm Oasis Spa (60 Phòng)</strong>: Bắt sóng nhu cầu khách Nga trên Telegram & Yandex,
+            AI tư vấn – nuôi khách bằng tiếng Nga và đối soát tự động qua Mã QR tại quầy.
+          </p>
+          <div class="hero-guarantees">
+            <div class="g-box">
+              <strong>0đ Rủi Ro Ads</strong>
+              <span>Đối tác tự đầu tư toàn bộ hạ tầng, công nghệ & chi phí kéo khách Nga</span>
+            </div>
+            <div class="g-box">
+              <strong>Không Đụng PMS</strong>
+              <span>Lễ tân không cần học phần mềm mới — chỉ quét QR hoặc bấm xác nhận 1 chạm</span>
+            </div>
+            <div class="g-box">
+              <strong>Thu Tiền Tại Quầy</strong>
+              <span>Cơ sở thu trực tiếp 100% tiền từ khách, cuối tháng mới đối soát phí dịch vụ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="asset-cards">
+          <div class="asset-card">
+            <img class="asset-img" src="/assets/hotel_nhatrang.jpg" alt="100 Phòng Hotel Nha Trang" />
+            <div class="asset-info">
+              <div class="asset-tag">100 PHÒNG LƯU TRÚ • NHA TRANG</div>
+              <h3 id="cardHotelTitle">Azure Bay Hotel Nha Trang</h3>
+              <p>Tập trung khách Nga tự túc & khách trú đông dài ngày (7–30+ đêm), đặt trực tiếp không cần thẻ Visa quốc tế.</p>
+            </div>
+          </div>
+          <div class="asset-card">
+            <img class="asset-img" src="/assets/spa_camlam.jpg" alt="60 Phòng Spa Cam Lâm" />
+            <div class="asset-info">
+              <div class="asset-tag">60 PHÒNG TRỊ LIỆU • CAM LÂM</div>
+              <h3 id="cardSpaTitle">Cam Lâm Oasis Spa (Bãi Dài)</h3>
+              <p>Hứng trọn hàng ngàn khách Nga đang nghỉ tại 15+ Resort 5★ Bãi Dài & khách chờ bay tại sân bay Cam Ranh.</p>
+            </div>
+          </div>
+          <div class="synergy-banner">
+            ✈️ <strong>Đòn bẩy bán chéo độc quyền:</strong> Biến 60 phòng Spa Cam Lâm thành <i>"Phòng chờ & Spa Sân bay"</i> cho toàn bộ khách trả phòng lúc 12:00 trưa từ 100 phòng Hotel Nha Trang trước chuyến bay đêm về Nga!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: LIVE DEMAND PROOF (19 REAL RUSSIAN TOURISTS) -->
+  <div class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-step">BẰNG CHỨNG THỰC TẾ SỐ 01 • NGUỒN KHÁCH NGA SẴN SÀNG</div>
+          <h2>Hệ Thống Đang Bắt Sóng Trực Tiếp Khách Nga Hỏi Phòng & Spa Hằng Ngày</h2>
+          <p>Dữ liệu thực tế vừa ghi nhận từ 28 cộng đồng du khách Nga tại Nha Trang & Cam Ranh (bấm vào từng thẻ để kiểm chứng tin nhắn gốc trực tiếp trên Telegram).</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="proof-stats">
+          <div class="ps-item">
+            <strong>165.000+</strong>
+            <span>Thành viên Nga trong mạng lưới theo dõi</span>
+          </div>
+          <div class="ps-item">
+            <strong>28 Cộng Đồng</strong>
+            <span>Nha Trang, Bãi Dài, Selectum, Alma, Cam Ranh</span>
+          </div>
+          <div class="ps-item">
+            <strong id="realLeadsCount">19 Khách Thật</strong>
+            <span>Vừa mở miệng hỏi đặt Phòng & Massage gần đây</span>
+          </div>
+          <div class="ps-item">
+            <strong>Yandex & 2GIS</strong>
+            <span>Phủ bản đồ tiếng Nga quanh khu Bãi Dài & Phố Tây</span>
+          </div>
+        </div>
+        <div class="leads-grid" id="pitchLeadsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: HANDS-ON INTERACTIVE DEMO -->
+  <div class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-step">TRẢI NGHIỆM TRỰC TIẾP SỐ 02 • TỰ ĐỘNG HÓA TỪ TƯ VẤN ĐẾN QUẦY LỄ TÂN</div>
+          <h2>Chạm Thử Hành Trình Khách Nga Đặt Chỗ & Lễ Tân Xác Nhận 1 Chạm</h2>
+          <p>AI tiếng Nga phản hồi báo giá trong 3 giây (kể cả 2h sáng giờ Việt Nam), tự động chăm sóc khách chưa chốt và cấp Thẻ QR định danh rõ ràng.</p>
+        </div>
+      </div>
+
+      <div class="demo-grid">
+        <!-- Col 1: Scan QR on Client's Own Phone -->
+        <div class="qr-pitch-card">
+          <div>
+            <span class="badge b-spa">QUÉT TRÊN ĐIỆN THOẠI</span>
+            <h3 style="font-size:17px; margin-top:8px;">Trải Nghiệm Trang Khách Nga</h3>
+            <p style="font-size:12.5px; color:#64748B; margin-top:4px;">Mở Camera điện thoại quét mã QR dưới đây để xem giao diện ưu đãi tiếng Nga dành cho du khách:</p>
+          </div>
+          <img id="landingQrImg" src="" alt="QR Landing Page" />
+          <div>
+            <a id="landingDirectBtn" href="/promo?utm_source=partner_pitch&utm_campaign=vip_demo" target="_blank" class="btn btn-slate" style="width:100%;">🌐 Mở Trang Tiếng Nga</a>
+          </div>
+        </div>
+
+        <!-- Col 2: Interactive Russian Telegram Concierge -->
+        <div class="phone-frame">
+          <div class="phone-head">
+            <div>
+              <strong id="botHeaderTitle">🇷🇺 Русский Консьерж • Бронирование</strong>
+              <div style="font-size:11px; opacity:0.88;">Tự động tư vấn, nuôi khách & xuất Thẻ QR 24/7</div>
+            </div>
+            <button class="btn" style="background:rgba(255,255,255,0.2);color:#fff;padding:5px 10px;font-size:11.5px;" onclick="startPitchDemo('all')">🔄 Bắt Đầu Lại</button>
+          </div>
+          <div class="phone-msgs" id="pitchChatBox"></div>
+          <div class="phone-bar">
+            <button class="btn btn-blue" style="flex:1;padding:8px;font-size:12px;" onclick="startPitchDemo('hotel')">🏨 Thử Khách Đặt Hotel Nha Trang</button>
+            <button class="btn btn-green" style="flex:1;padding:8px;font-size:12px;" onclick="startPitchDemo('spa')">🌿 Thử Khách Đặt Spa Cam Lâm</button>
+            <button class="btn btn-amber" style="padding:8px 10px;font-size:12px;" onclick="pitchTriggerNurture()">⚡ Nhắc Khách Chưa Chốt</button>
+          </div>
+        </div>
+
+        <!-- Col 3: Reception 1-Tap & Cross-sell Proof -->
+        <div class="ops-card">
+          <div>
+            <span class="badge b-hotel">PHÍA LỄ TÂN CƠ SỞ</span>
+            <h3 style="font-size:17px; margin-top:8px;">Phiếu Báo Đơn & Quét QR Tại Quầy</h3>
+            <p style="font-size:12.5px; color:#64748B; margin-top:4px; margin-bottom:14px;">Khi khách Nga vừa bấm đặt ở khung bên cạnh, Lễ tân nhận ngay phiếu giữ chỗ kèm Thẻ QR đối soát:</p>
+
+            <div id="latestBookingBox" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:14px; font-size:13px;">
+              Đang tải đơn mẫu mới nhất...
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;" id="latestBookingActions"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: REVENUE & OCCUPANCY CALCULATOR -->
+  <div class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-step">BÀI TOÁN DOANH THU SỐ 03 • HIỆU QUẢ TÀI CHÍNH CHO CHỦ ĐẦU TƯ</div>
+          <h2>Ước Tính Doanh Thu Tăng Thêm Hàng Tháng Cho Tổ Hợp</h2>
+          <p>Kéo thanh trượt để tính dòng tiền thuần mang về cho cơ sở khi lấp đầy công suất phòng trống bằng tệp khách Nga lưu trú dài ngày & khách Resort Bãi Dài.</p>
+        </div>
+      </div>
+
+      <div class="card roi-grid">
+        <div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>🏨 Số phòng lấp thêm mỗi ngày (trên quỹ 100 phòng Hotel Nha Trang):</span>
+              <span id="valHotelRooms">20 phòng / đêm</span>
+            </div>
+            <input type="range" id="rngHotelRooms" min="5" max="75" value="20" oninput="calcRoi()" />
+            <div style="font-size:12px; color:#64748B; margin-top:4px;">Đơn giá phòng trung bình sau ưu đãi: <strong>1.150.000đ / đêm</strong></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>🌿 Số lượt khách Nga mỗi ngày (trên quỹ 60 phòng Spa Cam Lâm):</span>
+              <span id="valSpaGuests">35 khách / ngày</span>
+            </div>
+            <input type="range" id="rngSpaGuests" min="10" max="150" value="35" oninput="calcRoi()" />
+            <div style="font-size:12px; color:#64748B; margin-top:4px;">Chi tiêu Spa trung bình mỗi khách: <strong>850.000đ / liệu trình</strong></div>
+          </div>
+
+          <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; padding:12px 14px; font-size:13px; color:#065F46;">
+            💡 <strong>Cam kết Win-Win:</strong> Cơ sở thu trực tiếp 100% doanh thu tại quầy lễ tân. Chỉ những khách có Mã QR đặt trước qua hệ thống và được lễ tân xác nhận <strong>Đã Đến Sử Dụng Dịch Vụ</strong> mới tính phí hoa hồng cuối tháng.
+          </div>
+        </div>
+
+        <div class="roi-result">
+          <div style="font-size:12.5px; text-transform:uppercase; letter-spacing:0.5px; color:#A7F3D0; font-weight:700;">Tổng Doanh Thu Mới Mang Về Mỗi Tháng</div>
+          <div class="roi-big" id="resGrossMonth">1.582.500.000 đ</div>
+          <div class="roi-row">
+            <span>• Từ quỹ 100 Phòng Hotel Nha Trang:</span>
+            <strong id="resHotelMonth">690.000.000 đ</strong>
+          </div>
+          <div class="roi-row">
+            <span>• Từ quỹ 60 Phòng Spa Cam Lâm:</span>
+            <strong id="resSpaMonth">892.500.000 đ</strong>
+          </div>
+          <div class="roi-row">
+            <span>• Chi phí cố định / Rủi ro Marketing của Chủ cơ sở:</span>
+            <strong style="color:#6EE7B7;">0 đ (0%)</strong>
+          </div>
+          <div class="roi-row" style="font-size:16px; color:#FDE68A;">
+            <span><strong>Doanh thu thuần Chủ cơ sở giữ lại (~82.5%):</strong></span>
+            <strong id="resOwnerNet">1.302.000.000 đ / tháng</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: TRANSPARENT MONTHLY PARTNER LEDGER -->
+  <div class="section" style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-step">MINH BẠCH ĐỐI SOÁT SỐ 04 • SỔ CÁI ĐỐI TÁC HÀNG THÁNG</div>
+          <h2>Mẫu Bảng Đối Soát Cuối Tháng Tự Động Giữa Hai Bên</h2>
+          <p>Mỗi khách Nga đặt qua hệ thống đều có Mã QR định danh và thời gian lễ tân xác nhận thực tế, xuất báo cáo Excel/CSV đối chiếu trong 5 phút vào ngày 01–05 hàng tháng.</p>
+        </div>
+        <a href="/api/export-csv" class="btn btn-green">📥 Tải File Excel/CSV Đối Soát Mẫu</a>
+      </div>
+
+      <div class="card" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã QR Đặt Chỗ</th>
+              <th>Khách Hàng (Nga)</th>
+              <th>Cơ Sở Phục Vụ</th>
+              <th>Hạng Phòng / Gói Spa</th>
+              <th>Lịch Hẹn / Lưu Trú</th>
+              <th>Xác Nhận Từ Lễ Tân</th>
+              <th>Doanh Thu Tại Quầy</th>
+              <th>Phí Dịch Vụ (%)</th>
+            </tr>
+          </thead>
+          <tbody id="partnerLedgerTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOMIZE CLIENT BRAND NAME -->
+  <div class="modal-backdrop" id="brandModal">
+    <div class="modal">
+      <h3 style="margin-bottom:12px;">⚙️ Cá Nhân Hóa Tên Thương Hiệu Khách Hàng</h3>
+      <label style="font-size:12.5px;font-weight:700;">Tên Khu 100 Phòng Hotel tại Nha Trang:</label>
+      <input id="inpHotelName" value="Azure Bay Hotel Nha Trang" />
+      <label style="font-size:12.5px;font-weight:700;">Tên Khu 60 Phòng Spa tại Cam Lâm:</label>
+      <input id="inpSpaName" value="Cam Lâm Oasis Spa (Bãi Dài)" />
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:8px;">
+        <button class="btn btn-slate" onclick="closeBrandModal()">Đóng</button>
+        <button class="btn btn-green" onclick="applyBrandNames()">Áp Dụng Ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let pitchSimId = '';
+    let latestBookingRef = '';
+
+    function fmtVnd(n) {
+      return Number(n || 0).toLocaleString('vi-VN') + ' đ';
+    }
+
+    function esc(s = '') {
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function calcRoi() {
+      const rooms = Number(document.getElementById('rngHotelRooms').value);
+      const spaGuests = Number(document.getElementById('rngSpaGuests').value);
+      document.getElementById('valHotelRooms').textContent = `${rooms} phòng / đêm`;
+      document.getElementById('valSpaGuests').textContent = `${spaGuests} khách / ngày`;
+
+      const hotelMonth = rooms * 1150000 * 30;
+      const spaMonth = spaGuests * 850000 * 30;
+      const totalGross = hotelMonth + spaMonth;
+      const fee = Math.round(hotelMonth * 0.15 + spaMonth * 0.20);
+      const netOwner = totalGross - fee;
+
+      document.getElementById('resHotelMonth').textContent = fmtVnd(hotelMonth);
+      document.getElementById('resSpaMonth').textContent = fmtVnd(spaMonth);
+      document.getElementById('resGrossMonth').textContent = fmtVnd(totalGross);
+      document.getElementById('resOwnerNet').textContent = fmtVnd(netOwner) + ' / tháng';
+    }
+
+    async function loadPitchData() {
+      const res = await fetch('/api/pitch/data');
+      const data = await res.json();
+
+      document.getElementById('landingQrImg').src = data.promoQrDataUrl;
+      document.getElementById('landingDirectBtn').href = data.promoUrl;
+      document.getElementById('realLeadsCount').textContent = `${data.realLeads.length} Khách Thật`;
+
+      // Render top 8 real Russian leads with Vietnamese demand summary
+      document.getElementById('pitchLeadsGrid').innerHTML = data.realLeads.slice(0, 8).map((l) => `
+        <div class="lead-card">
+          <div>
+            <div class="lead-top">
+              <span class="badge ${l.intent === 'SPA_CL' ? 'b-spa' : 'b-hotel'}">${esc(l.tagVi)}</span>
+              <span style="font-size:11.5px; color:#64748B;">${esc(l.group_handle)} • ${esc(l.found_at)}</span>
+            </div>
+            <div class="vi-box">${esc(l.viSummary)}</div>
+            <div class="ru-quote">“${esc(l.cleanTextRu.slice(0, 210))}${l.cleanTextRu.length > 210 ? '...' : ''}”</div>
+          </div>
+          <div class="lead-foot">
+            <span>Khách Nga: <strong>${esc(l.author)}</strong></span>
+            <a class="link-verify" href="${esc(l.message_url)}" target="_blank">↗ Mở tin nhắn gốc trên Telegram</a>
+          </div>
+        </div>
+      `).join('');
+
+      // Latest booking card for Reception 1-tap demo
+      const latest = data.bookings[0];
+      if (latest) {
+        latestBookingRef = latest.ref_code;
+        document.getElementById('latestBookingBox').innerHTML = `
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <strong style="font-size:15px;">Mã đơn: #${esc(latest.ref_code)}</strong>
+            <span class="badge ${latest.status === 'CHECKED_IN' ? 'b-spa' : 'b-hotel'}">${latest.status === 'CHECKED_IN' ? '🏁 Đã Check-in' : '⏳ Chờ Lễ Tân Duyệt'}</span>
+          </div>
+          <div>• <strong>Khách Nga:</strong> ${esc(latest.guest_name)}</div>
+          <div>• <strong>Cơ sở:</strong> ${latest.facility === 'SPA_CL' ? '🌿 60 Phòng Spa Cam Lâm' : '🏨 100 Phòng Hotel Nha Trang'}</div>
+          <div>• <strong>Dịch vụ:</strong> ${esc(latest.service_name)}</div>
+          <div>• <strong>Lịch hẹn:</strong> ${esc(latest.booking_date)} (${esc(latest.guests_count)})</div>
+          <div>• <strong>Thu tại quầy:</strong> <strong>${fmtVnd(latest.gross_amount_vnd)}</strong></div>
+        `;
+        document.getElementById('latestBookingActions').innerHTML = `
+          <a class="btn btn-slate" href="/voucher/${encodeURIComponent(latest.ref_code)}" target="_blank">🎫 1. Mở Thẻ QR Trên Máy Khách Nga</a>
+          <a class="btn btn-blue" href="/track/${encodeURIComponent(latest.ref_code)}" target="_blank">📱 2. Mở Màn Hình Lễ Tân Quét QR</a>
+          ${latest.status !== 'CHECKED_IN'
+            ? `<button class="btn btn-green" onclick="pitchApproveCheckIn('${esc(latest.ref_code)}')">🏁 3. Bấm Thử: Lễ Tân Xác Nhận Khách Đến (Kích Bán Chéo!)</button>`
+            : `<div style="text-align:center;font-size:12px;color:#059669;font-weight:700;padding:6px;">✓ Đã xác nhận & Tự động gửi ưu đãi bán chéo sang cơ sở 2!</div>`
+          }
+        `;
+      }
+
+      // Partner Monthly Ledger Table
+      document.getElementById('partnerLedgerTbody').innerHTML = data.bookings.map((b) => `
+        <tr>
+          <td><strong>#${esc(b.ref_code)}</strong></td>
+          <td><strong>${esc(b.guest_name)}</strong></td>
+          <td><span class="badge ${b.facility === 'SPA_CL' ? 'b-spa' : 'b-hotel'}">${b.facility === 'SPA_CL' ? '🌿 60 Spa Cam Lâm' : '🏨 100 Hotel Nha Trang'}</span></td>
+          <td>${esc(b.service_name)}</td>
+          <td>${esc(b.booking_date)}</td>
+          <td><strong>${b.status === 'CHECKED_IN' ? '✅ Lễ tân đã quét QR' : '⏳ Đã giữ phòng'}</strong></td>
+          <td><strong>${fmtVnd(b.gross_amount_vnd)}</strong></td>
+          <td style="color:#059669;font-weight:700;">${fmtVnd(b.commission_vnd)} (${Math.round(b.commission_rate * 100)}%)</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderPitchChat(messages) {
+      const box = document.getElementById('pitchChatBox');
+      box.innerHTML = messages.map((m) => {
+        let btns = [];
+        try { btns = JSON.parse(m.buttons_json || '[]'); } catch (_) {}
+        const btnsHtml = (m.direction === 'out' && btns.length > 0)
+          ? `<div class="tg-btns">${btns.map((b) =>
+              `<button class="tg-btn" onclick="pitchClickBtn('${esc(b.data)}', '${esc(b.label)}')">${esc(b.label)}</button>`
+            ).join('')}</div>`
+          : '';
+        const safeText = esc(m.text).replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" style="color:#2563EB;font-weight:700;">$1</a>');
+        return `<div class="msg ${m.direction}">${safeText}${btnsHtml}</div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function startPitchDemo(branch) {
+      pitchSimId = 'sim_pitch_' + Math.random().toString(36).slice(2, 7);
+      const startCmd = branch === 'hotel' ? '/start cid_demo02' : branch === 'spa' ? '/start cid_demo01' : '/start grp_nyachang_vip';
+      const res = await fetch('/api/sim/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          telegramId: pitchSimId,
+          firstName: 'Александр М.',
+          username: 'alex_moscow',
+          text: startCmd
+        })
+      });
+      const data = await res.json();
+      renderPitchChat(data.messages);
+    }
+
+    async function pitchClickBtn(callbackData, label) {
+      const res = await fetch('/api/sim/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          telegramId: pitchSimId,
+          text: label,
+          callbackData
+        })
+      });
+      const data = await res.json();
+      renderPitchChat(data.messages);
+      await loadPitchData();
+    }
+
+    async function pitchTriggerNurture() {
+      if (!pitchSimId) return;
+      const res = await fetch('/api/nurture/trigger', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ telegramId: pitchSimId, step: 1 })
+      });
+      const data = await res.json();
+      renderPitchChat(data.messages);
+    }
+
+    async function pitchApproveCheckIn(refCode) {
+      await fetch(`/api/bookings/${encodeURIComponent(refCode)}/status`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'CHECKED_IN' })
+      });
+      await loadPitchData();
+      if (pitchSimId) {
+        const r = await fetch(`/api/sim/messages?telegram_id=${encodeURIComponent(pitchSimId)}`);
+        const d = await r.json();
+        if (d.messages && d.messages.length) renderPitchChat(d.messages);
+      }
+    }
+
+    function openBrandModal() { document.getElementById('brandModal').style.display = 'flex'; }
+    function closeBrandModal() { document.getElementById('brandModal').style.display = 'none'; }
+    function applyBrandNames() {
+      const h = document.getElementById('inpHotelName').value.trim() || 'Azure Bay Hotel Nha Trang';
+      const s = document.getElementById('inpSpaName').value.trim() || 'Cam Lâm Oasis Spa';
+      localStorage.setItem('pitch_hotel_name', h);
+      localStorage.setItem('pitch_spa_name', s);
+      syncBrandLabels();
+      closeBrandModal();
+    }
+    function syncBrandLabels() {
+      const h = localStorage.getItem('pitch_hotel_name') || 'Azure Bay Hotel Nha Trang';
+      const s = localStorage.getItem('pitch_spa_name') || 'Cam Lâm Oasis Spa (Bãi Dài)';
+      document.getElementById('inpHotelName').value = h;
+      document.getElementById('inpSpaName').value = s;
+      document.getElementById('brandHotelHero').textContent = `${h} (100 Phòng)`;
+      document.getElementById('brandSpaHero').textContent = `${s} (60 Phòng)`;
+      document.getElementById('cardHotelTitle').textContent = h;
+      document.getElementById('cardSpaTitle').textContent = s;
+    }
+
+    calcRoi();
+    syncBrandLabels();
+    loadPitchData();
+    startPitchDemo('all');
+  </script>
+</body>
+</html>

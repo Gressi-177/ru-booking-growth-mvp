@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+.env
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.session*
+data/server.log
+dist/
